@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c19"><title>Blackjack 21 · Academia de cartas</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1412;--panel:#13231e;--line:#294037;--muted:#9bb2a8;--gold:#e5bd75;--green:#60d4a3;--white:#f7f4e9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#294138 0,#111d19 42%,#0b1412 84%);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--white);min-height:100vh}button,select,input{font:inherit}button{cursor:pointer;transition:background .16s,transform .16s,border-color .16s;touch-action:manipulation}button:active:not(:disabled){transform:translateY(2px)}button:disabled{opacity:.34;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:hover:not(:disabled){filter:brightness(1.12)}h1,h2,h3,p{margin:0}header{height:78px;border-bottom:1px solid #ffffff0f;display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:#0d1915e0;gap:24px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:43px;height:43px;border:1px solid #e6bd77;border-radius:12px;background:#233b2d;display:grid;place-items:center;color:var(--gold);font-size:30px;font-family:Georgia,serif}.brand h1{font-size:21px;letter-spacing:-.7px}.brand small{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}.nav{display:flex;background:#07110e;border:1px solid var(--line);border-radius:11px;padding:4px;gap:3px}.nav button{background:transparent;border:0;color:var(--muted);padding:10px 19px;font-weight:650;font-size:14px;border-radius:8px}.nav button.active{background:#244337;color:#fff;box-shadow:0 1px 5px #0005}.header-right{display:flex;align-items:center;gap:12px}.small-btn{padding:9px 13px;border:1px solid #3b5146;background:#172b23;border-radius:8px;color:#dcf4e8;font-size:14px}.virtual{font-size:13px;color:var(--muted);white-space:nowrap;display:flex;gap:7px;align-items:center}.virtual::before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%}.wrap{max-width:1450px;padding:24px 32px 32px;margin:auto}.summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:16px}.summary h2{font-size:25px;letter-spacing:-.6px}.summary p{font-size:14px;color:var(--muted);margin-top:5px}.stats{display:flex;gap:12px}.stat{background:#14271f;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:105px}.stat span{font-size:12px;color:var(--muted);display:block}.stat strong{font-size:21px;font-variant-numeric:tabular-nums;display:block;margin-top:3px}.stat strong.gold{color:var(--gold)}.game-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}.left{min-width:0}.table{position:relative;min-height:508px;overflow:hidden;border:8px solid #403a29;border-radius:34px;background:radial-gradient(ellipse at 50% 48%,#22684d 0%,#18553d 45%,#113d2c 80%,#123b2b 100%);box-shadow:inset 0 0 0 2px #c7a16567,inset 0 0 50px #061e15b0,0 16px 35px #0006;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 22px 18px}.table::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background-image:repeating-linear-gradient(45deg,transparent 0px,transparent 2px,#ffffff08 2px,#ffffff08 3px),repeating-linear-gradient(-45deg,transparent 0px,transparent 2px,#00000010 2px,#00000010 3px)}.table::after{content:"";position:absolute;inset:30px 40px;border:1px solid #e5c89030;border-radius:180px;pointer-events:none}.table>*{z-index:1}.shoe{position:absolute;top:24px;right:28px;display:flex;gap:10px;align-items:center;font-size:12px;color:#d0e7dc;text-align:right}.shoe-stack{width:29px;height:37px;border:1px solid #d5bd85;border-radius:4px;background:repeating-linear-gradient(45deg,#162d24 0 3px,#6c8c75 3px 4px);box-shadow:3px 3px #d5bd85aa,6px 6px #506f5a;transform:rotate(12deg)}.shoe b{display:block;color:#f8e6b9;font-size:14px}.dealer,.player{display:flex;flex-direction:column;align-items:center;min-height:155px;justify-content:center;gap:10px;max-width:100%}.hand-label{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750;color:#c6e7d6}.total{font-size:15px;letter-spacing:0;border:1px solid #bddeccb3;background:#123e2df0;border-radius:20px;padding:3px 10px;color:#fff;min-width:35px;text-align:center}.cards{display:flex;gap:8px;justify-content:center;align-items:center;min-height:111px;flex-wrap:wrap}.card{width:76px;height:108px;position:relative;border-radius:7px;background:linear-gradient(140deg,#fff,#eeeadd);color:#18231f;box-shadow:2px 6px 9px #0006,inset 0 0 0 1px #e6e3d6;display:grid;place-items:center;flex:none;user-select:none;animation:deal .22s ease-out;transform-origin:center}.card.red{color:#bd2d39}.card .corner{position:absolute;top:7px;left:8px;font-size:17px;font-weight:800;line-height:1;text-align:center}.card .corner span{display:block;font-size:15px;margin-top:2px}.card .bottom{top:auto;left:auto;bottom:7px;right:8px;transform:rotate(180deg)}.card .suit{font-family:Georgia,serif;font-size:40px;line-height:1}.card.back{background:#142c26;color:var(--gold);border:4px solid #e7d9b2;box-shadow:2px 5px 8px #0006,inset 0 0 0 1px #a38145;background-image:repeating-linear-gradient(45deg,#ffffff06 0 3px,#dbb76b55 3px 4px),repeating-linear-gradient(-45deg,#ffffff01 0 3px,#dbb76b55 3px 4px)}.back .suit{width:43px;height:43px;border:1px solid #d2ad60;border-radius:50%;background:#21392c;display:grid;place-items:center;font-size:30px}.empty-card{background:#0b2f2450;border:1px dashed #c0dec55c;width:76px;height:108px;border-radius:7px}.table-brand{text-align:center;color:#e3cf92;opacity:.86;pointer-events:none;margin:3px 0}.table-brand .title{font-family:Georgia,serif;font-size:21px;font-weight:500;letter-spacing:3.5px;line-height:1.3}.table-brand .rule{font-size:10px;letter-spacing:1.4px;margin-top:6px;color:#d4deac;text-transform:uppercase}.message{border:1px solid #cfbc7960;background:#0c3929d6;color:#e9dfba;border-radius:9px;padding:9px 15px;font-size:14px;min-height:36px;text-align:center;max-width:100%;margin:2px 0}.message.win{color:#b4ffdc;border-color:#72e3ab}.message.loss{color:#ffd4c3;border-color:#e4a180}.hands{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;max-width:100%}.player-hand{padding:8px;border:1px solid transparent;border-radius:11px;display:flex;flex-direction:column;align-items:center;gap:8px}.player-hand.active{border-color:#e7c98294;background:#f3e8b30a}.bet-dot{font-size:11px;color:#e0e9ce;text-transform:uppercase;letter-spacing:.8px}.controls{margin-top:14px;background:#13241e;border:1px solid #2b4438;border-radius:14px;padding:16px 18px}.control-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;color:var(--muted);font-size:13px}.control-top strong{color:var(--gold);font-size:19px;margin-left:6px}.chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.chip{width:47px;height:47px;display:grid;place-items:center;border:4px dashed #dfeba6;background:#466951;box-shadow:0 3px 0 #071911,inset 0 0 0 2px #1c3629;color:white;font-size:14px;font-weight:800;border-radius:50%}.chip.c10{background:#922d40;border-color:#efd3c9;box-shadow:0 3px 0 #2b1116,inset 0 0 0 2px #4f1623}.chip.c25{background:#1b6685;border-color:#b4e1f4;box-shadow:0 3px 0 #072b37,inset 0 0 0 2px #0e405b}.chip.c50{background:#8c6742;border-color:#f6dfa7;box-shadow:0 3px 0 #382617,inset 0 0 0 2px #553c23}.chip.c100{background:#35323e;border-color:#e1c9f4;box-shadow:0 3px 0 #0e0a13,inset 0 0 0 2px #1f1829}.chip.selected{outline:2px solid var(--gold);outline-offset:3px}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.action{padding:13px 10px;border:1px solid #3a574b;background:#22382f;color:white;font-weight:700;border-radius:9px;white-space:nowrap}.action small{display:block;font-weight:500;font-size:11px;color:#b1c9bc;margin-top:3px}.primary{background:#e6be76;color:#253021;border:1px solid #ffdc97;font-weight:800;border-radius:9px;padding:12px 20px;box-shadow:0 3px 0 #765b30;min-width:130px}.bottomline{font-size:12px;color:#88a097;margin-top:11px;display:flex;justify-content:space-between;gap:10px}.sidebar{display:flex;flex-direction:column;gap:14px}.panel{background:linear-gradient(135deg,#182e25,#12231d);border:1px solid #314a3e;border-radius:14px;padding:19px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel-title h3{font-size:16px;letter-spacing:-.2px}.switch{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:12px;cursor:pointer}.switch input{appearance:none;width:34px;height:20px;margin:0;background:#3f5549;border-radius:30px;position:relative;cursor:pointer}.switch input::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#c9d4ce;transition:.15s}.switch input:checked{background:#2c9b73}.switch input:checked::after{transform:translateX(14px);background:#fff}.count-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.countbox{background:#0b1c15;border:1px solid #2d493b;border-radius:9px;padding:13px 10px;text-align:center}.countbox span{color:var(--muted);font-size:12px;display:block}.countbox strong{font-size:36px;display:block;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-1px;margin:5px 0 1px}.hint{font-size:12px;line-height:1.5;color:var(--muted);margin-top:12px}.meter{height:7px;background:#071710;border-radius:7px;margin:8px 0;overflow:hidden}.meter div{background:linear-gradient(90deg,#d9ba78,#6bd3a3);height:100%;border-radius:7px;transition:width .25s}.spread{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.legend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:14px}.legend div{padding:8px 2px;text-align:center;background:#0f2119;border-radius:8px;font-size:12px;color:#e3e5d7}.legend b{display:block;font-size:19px;margin-top:6px}.plus{color:#6bdfad}.minus{color:#f3a5a0}.neutral{color:#c6ccbd}.verify{display:flex;gap:8px;margin-top:13px}.verify input{min-width:0;width:100%;background:#0b1d16;color:#fff;border:1px solid #3d5949;border-radius:7px;padding:10px 11px}.feedback{font-size:12px;color:#b3ead1;margin-top:10px;min-height:17px;line-height:1.5}.settings label{font-size:13px;color:var(--muted);display:block;margin:10px 0 6px}.settings select{width:100%;border:1px solid #3c594c;border-radius:8px;background:#0e2119;color:#fff;padding:11px}.settings .small-btn{width:100%;margin-top:12px}.history{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;max-height:166px;overflow:auto}.history li{display:flex;align-items:center;gap:8px;font-size:13px;color:#d3e2d9}.history .badge{width:8px;height:8px;border-radius:50%;background:#d6c18a;flex:none}.history .outwin{background:#64d6a1}.history .outloss{background:#e69486}.history .out{margin-left:auto;font-variant-numeric:tabular-nums}.hidden{display:none!important}.practice-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px}.practice-table{min-height:530px;justify-content:center;gap:23px}.practice-table .card{width:108px;height:150px}.practice-table .card .suit{font-size:56px}.practice-table .card .corner{font-size:23px}.practice-table .cards{gap:10px;min-height:160px}.practice-table h2{font-family:Georgia,serif;font-weight:400;font-size:29px;letter-spacing:.4px}.training-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.training-actions button{min-width:92px}.practice-table .message{min-width:210px}.help{border:1px solid #405a4c;border-radius:16px;max-width:590px;background:#172c23;color:var(--white);padding:28px;box-shadow:0 20px 70px #0009}.help::backdrop{background:#0009;backdrop-filter:blur(4px)}.help h2{font-size:23px;margin-bottom:16px}.help h3{font-size:16px;margin-top:20px;color:var(--gold)}.help p{line-height:1.65;font-size:14px;color:#c2d4c9;margin-top:9px}.help .small-btn{margin-top:20px}.keyboard{font-family:inherit;font-size:11px;color:#d6c7a0;border:1px solid #536154;border-radius:3px;margin:0 2px;padding:0 4px}@keyframes deal{from{opacity:0;transform:translate(20px,-12px) rotate(6deg)}to{opacity:1;transform:translate(0,0)}}@media(max-width:1050px){header{padding:0 18px}.wrap{padding:20px 18px}.game-grid,.practice-grid{grid-template-columns:minmax(0,1fr) 290px}.table{min-height:480px}.panel{padding:15px}.stat{min-width:85px;padding:9px 12px}.card{width:65px;height:93px}.empty-card{width:65px;height:93px}.cards{min-height:96px}.table::after{inset:35px 22px}.virtual{display:none}}@media(max-width:760px){header{height:auto;min-height:68px;padding:12px 15px;flex-wrap:wrap;gap:12px}.brand{flex:1}.nav{order:3;width:100%;justify-content:center}.nav button{flex:1}.summary{align-items:flex-start;flex-direction:column}.stats{width:100%}.stat{flex:1}.game-grid,.practice-grid{grid-template-columns:1fr}.wrap{padding:16px 11px}.table{min-height:450px;border-width:5px;border-radius:26px;padding:15px 7px}.table::after{inset:36px 13px}.shoe{right:17px;top:15px}.shoe-stack{width:20px;height:28px}.shoe b{font-size:11px}.shoe small{font-size:10px}.dealer,.player{min-height:125px}.cards{gap:5px}.card{width:57px;height:82px}.empty-card{width:57px;height:82px}.card .corner{font-size:14px;left:6px;top:6px}.card .corner span{font-size:11px}.card .bottom{left:auto;top:auto;bottom:6px;right:6px}.card .suit{font-size:30px}.table-brand .title{font-size:19px}.table-brand .rule{font-size:9px}.controls{padding:12px}.action{font-size:13px;padding:11px 5px}.action small{display:none}.chip{width:40px;height:40px;font-size:12px}.chips{gap:7px}.primary{min-width:105px;padding:10px 13px;font-size:14px}.bottomline{font-size:11px}.practice-table .card{width:82px;height:116px}.practice-table .cards{min-height:122px}.practice-table .card .suit{font-size:42px}.practice-table .card .corner{font-size:18px}.practice-table h2{font-size:23px}.practice-table{min-height:410px}.summary h2{font-size:22px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Mesa avanzada */
+#advanced .summary{margin-bottom:16px}
+#advanced .summary h2{color:#f4ead4}
+#advanced .stat{min-width:100px}
+.advanced-grid{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:18px;align-items:start}
+.adv-left{min-width:0}
+.adv-table{position:relative;min-height:520px;isolation:isolate;border:9px solid #55402a;border-radius:28px 28px 140px 140px;overflow:hidden;padding:18px 18px 24px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:radial-gradient(ellipse at 50% 30%,#236346 0,#174b33 55%,#0b2d21 100%);box-shadow:0 12px 40px #0007,inset 0 0 0 2px #cba66a,inset 0 0 80px #061910}
+.adv-table::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(45deg,transparent 0 2px,#ffffff08 2px 3px),repeating-linear-gradient(-45deg,transparent 0 2px,#00000010 2px 3px);pointer-events:none}
+.adv-table::after{content:"";position:absolute;z-index:-1;inset:13px 15px 15px;border:1px solid #c0a46666;border-radius:14px 14px 125px 125px;pointer-events:none}
+.adv-table .adv-dealer{display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:154px;gap:10px;max-width:65%;padding:5px 8px;position:relative}
+.adv-table .adv-dealer .card{width:63px;height:90px;animation:none}
+.adv-table .adv-dealer .cards{min-height:92px;gap:6px}
+.adv-table .adv-dealer .card .corner{font-size:15px}
+.adv-table .adv-dealer .card .suit{font-size:34px}
+.adv-shoe{position:absolute;top:22px;right:26px;display:flex;align-items:center;gap:14px;color:#d9e3ca;font-size:12px}
+.adv-shoe-block{width:60px;height:76px;border:2px solid #c0a56b;border-radius:6px 6px 12px 12px;background:linear-gradient(135deg,#3b4441,#101e17);box-shadow:0 5px 12px #0008,inset 0 0 0 3px #162018;transform:rotate(22deg);display:grid;place-items:center}
+.adv-shoe-block::before{content:"";width:37px;height:51px;position:absolute;top:7px;left:8px;border:2px solid #f5e1b4;background:repeating-linear-gradient(45deg,#244333 0 3px,#c3a45f 3px 4px);border-radius:3px;box-shadow:0 4px #a89772}
+.adv-discard{position:absolute;top:24px;left:27px;color:#d9e3ca;font-size:12px;display:flex;gap:10px;align-items:center}
+.adv-discard-stack{width:45px;height:65px;border:1px solid #d5c097;border-radius:5px;background:repeating-linear-gradient(180deg,#e7ddc5 0 2px,#746b56 2px 3px);transform:rotate(-17deg);box-shadow:2px 3px 7px #0007;opacity:.8}
+.adv-rail{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;max-width:96%;margin:12px auto}
+.adv-emblem{font-family:Georgia,serif;color:#e3c88e;font-size:21px;letter-spacing:2px;text-shadow:0 2px 4px #082a20}
+.adv-rule{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#d5d9ba}
+.adv-status{min-height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #d7bd8070;border-radius:8px;padding:8px 13px;background:#0a2f21d9;color:#fff4d6;font-size:13px;min-width:225px}
+.adv-seats{display:grid;width:100%;gap:5px;align-items:start;grid-template-columns:repeat(var(--seat-count,5),minmax(0,1fr));padding-top:12px}
+.adv-seat{min-width:0;min-height:184px;display:flex;flex-direction:column;gap:5px;align-items:center;border:1px solid transparent;border-radius:12px;padding:9px 4px 12px;position:relative;transition:border-color .15s,background .15s}
+.adv-seat.is-turn{background:#e2bf6610;border-color:#e8c477;box-shadow:0 0 10px #dcbc5555}
+.adv-seat.is-user{background:#e7ce9810;border-color:#bca16c99}
+.adv-seat.is-turn.is-user{border-color:#ffe8a6;background:#e7ce9825}
+.adv-seat-name{display:flex;align-items:center;justify-content:center;gap:4px;color:#e6e9d8;font-size:12px;text-align:center;font-weight:700;min-height:22px;white-space:nowrap;max-width:100%}
+.adv-seat-name .seat-index{font-weight:500;font-size:11px;color:#9eaf9d}
+.adv-person{width:31px;height:31px;border:1px solid #658570;border-radius:50%;display:grid;place-items:center;background:#173c2c;color:#b4cfba;font-weight:750;font-size:11px}
+.is-user .adv-person{background:#e6c27f;color:#142d21;border-color:#f5dc9a}
+.adv-seat-hands{width:100%;display:flex;flex-direction:column;gap:3px;min-height:75px}
+.adv-hand{width:100%;border-radius:7px;padding:3px 1px;display:flex;align-items:center;flex-direction:column;gap:3px;border:1px solid transparent}
+.adv-hand.is-current{border-color:#efd18c}
+.adv-cardline{display:flex;align-items:center;justify-content:center;max-width:100%;min-height:67px;padding:3px 0;isolation:isolate}
+.adv-cardline .card{width:43px;height:62px;border-radius:4px;box-shadow:1px 3px 6px #0008;animation:none}
+.adv-cardline .card:not(:first-child){margin-left:-17px}
+.adv-cardline .card:last-child{z-index:2}
+.adv-cardline .card .corner{font-size:12px;top:4px;left:4px}
+.adv-cardline .card .corner span{font-size:10px;margin-top:1px}
+.adv-cardline .card .bottom{bottom:4px;right:4px;left:auto;top:auto}
+.adv-cardline .card .suit{font-size:21px}
+.adv-cardline .card.new-card,.adv-table .adv-dealer .card.new-card{animation:advDeal .16s ease-out}
+@keyframes advDeal{from{opacity:0;transform:translate(24px,-20px) rotate(12deg)}to{opacity:1;transform:translate(0,0)}}
+.adv-placeholder{height:59px;width:43px;border:1px dashed #b6cba18c;border-radius:5px;background:#0a2a1f49}
+.adv-result{font-size:11px;min-height:16px;color:#e4e6d4;text-align:center;white-space:nowrap;max-width:100%}
+.adv-result.won{color:#9df2c0}.adv-result.lost{color:#ffb5a7}
+.bet-ring{width:44px;height:39px;border:1px solid #c7b7799e;border-radius:50%;display:grid;place-items:center;background:#0f36289c;position:relative}
+.bet-ring .tiny-chip{width:29px;height:29px;border:3px dashed #c9e6f4;border-radius:50%;background:#286d91;display:grid;place-items:center;font-size:10px;font-weight:800;box-shadow:0 2px 0 #092735,0 4px 0 #163c4b}
+.is-user .bet-ring .tiny-chip{background:#965c35;border-color:#f7d599;box-shadow:0 2px 0 #5c371e,0 4px 0 #4e2917}
+.adv-bet-label{color:#d5d9c4;font-size:11px;font-variant-numeric:tabular-nums}
+.adv-controls{display:flex;flex-direction:column;gap:13px}
+.adv-control-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.adv-control-top .chips{flex:1}
+.adv-control-label{font-size:13px;color:var(--muted)}
+.adv-control-label strong{font-size:20px;color:var(--gold);margin-left:7px}
+.adv-controls .actions{margin:0}
+.adv-main-action{display:flex;gap:8px;flex-wrap:wrap}
+.adv-main-action .primary{flex:1}
+.adv-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}
+.adv-settings-grid label{font-size:12px;line-height:1.35;color:var(--muted);display:block;margin:4px 0 5px}
+.adv-settings-grid select{width:100%;background:#0d2118;border:1px solid #3c594c;border-radius:7px;padding:9px 7px;color:#edf4e9;font-size:13px}
+.adv-config-check{display:flex;align-items:center;gap:8px;font-size:13px;color:#d1dfd4;margin-top:13px}
+.adv-config-check input{width:17px;height:17px;accent-color:#caa35d}
+.adv-count-panel{position:relative}
+.adv-count-panel .panel-title{margin-bottom:10px}
+.adv-count-panel .count-grid{margin-bottom:13px}
+.adv-count-panel .countbox strong{font-size:27px}
+.adv-count-panel .countbox{padding:10px 6px}
+.adv-count-state{font-size:12px;color:#9ac8ae;border-radius:6px;background:#102920;padding:6px 8px;display:inline-flex;align-items:center;gap:6px;margin-bottom:12px}
+.adv-count-state::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#65d5a5}
+.adv-quiz{border-top:1px solid #334b3f;margin-top:13px;padding-top:13px}
+.adv-quiz h4{margin:0 0 10px;font-size:15px}
+.adv-quiz label{display:block;color:#b6c8bd;font-size:12px;margin:9px 0 6px}
+.adv-quiz input{width:100%;padding:10px 12px;border:1px solid #42614e;background:#0b1c15;border-radius:7px;color:#fff;font-size:16px}
+.adv-quiz .adv-form-buttons{display:flex;gap:7px;margin-top:12px}
+.adv-quiz .adv-form-buttons .primary{min-width:0;flex:1;padding:10px 9px;font-size:13px}
+.adv-quiz .adv-form-buttons .small-btn{font-size:12px}
+.adv-quiz .feedback{min-height:0;font-size:13px}
+.adv-timer-row{display:flex;align-items:center;justify-content:space-between;margin:9px 0 0;color:#d3decf;font-size:12px}
+.adv-timer-row strong{font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+.adv-timer-bar{height:5px;border-radius:4px;overflow:hidden;background:#0b1b16;margin-top:5px}.adv-timer-bar div{height:100%;background:#dbb66a;width:100%;transition:width .1s}
+.adv-correction{margin-top:11px;padding:10px;border:1px solid #496754;border-radius:8px;font-size:12px;line-height:1.5;color:#c3dfcf}
+.adv-correction .review-cards{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.review-card{padding:3px 5px;background:#f2ecdc;color:#1b2c24;border-radius:4px;font-weight:750;line-height:1.4}.review-card.red{color:#a72936}
+.adv-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.adv-metric{background:#0c1e16;border:1px solid #31473a;border-radius:8px;padding:9px;text-align:center}.adv-metric span{font-size:11px;color:var(--muted);display:block}.adv-metric strong{display:block;font-size:21px;color:#e9dfbc;margin-top:3px}
+.adv-progress{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#aabdad}.adv-progress strong{color:#ede8d3}
+.adv-history-line{display:flex;justify-content:space-between;gap:7px;align-items:center;border-bottom:1px solid #2c4437;padding:8px 0;color:#c9d8cd;font-size:12px}
+.adv-history-line:last-child{border:0}.adv-history-line.good b{color:#70e1a8}.adv-history-line.bad b{color:#efa59b}
+.adv-lesson{background:#10231b;border:1px solid #2d4938;padding:11px;border-radius:8px;margin-top:11px;font-size:12px;color:#b7c9bd;line-height:1.5}
+.adv-lesson b{color:#e1c98d}
+@media(min-width:1250px){.adv-table{min-height:520px}.adv-seat:nth-child(1),.adv-seat:last-child{transform:translateY(-28px)}.adv-seat:nth-child(2),.adv-seat:nth-last-child(2){transform:translateY(-11px)}.adv-seats{padding-top:18px}.adv-table .adv-seat .adv-cardline .card{width:48px;height:68px}.adv-table .adv-seat .adv-cardline .card:not(:first-child){margin-left:-17px}}
+@media(max-width:1100px){.advanced-grid{grid-template-columns:minmax(0,1fr) 285px}.adv-table{padding:15px 8px 20px;min-height:520px}.adv-seat-name{font-size:11px}.adv-seat .seat-index{display:none}.adv-cardline .card{width:38px;height:54px}.adv-cardline .card:not(:first-child){margin-left:-18px}.adv-cardline{min-height:59px}.adv-table .adv-seats[style*="7"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.advanced-grid{grid-template-columns:1fr}.adv-table{min-height:535px}.adv-table .adv-seats[style*="7"]{grid-template-columns:repeat(7,minmax(0,1fr))}.nav button{padding:9px 12px;font-size:13px}}
+@media(max-width:560px){.adv-table{border-width:5px;border-radius:22px 22px 65px 65px;padding:14px 8px 16px;min-height:550px}.adv-table::after{inset:9px;border-radius:15px 15px 58px 58px}.adv-seats,.adv-table .adv-seats[style*="7"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.adv-seat{min-height:155px;padding:6px 1px;gap:3px}.adv-seat-hands{min-height:60px}.adv-cardline .card{width:39px;height:54px}.adv-cardline .card:not(:first-child){margin-left:-14px}.adv-person{width:23px;height:23px;font-size:10px}.bet-ring{width:36px;height:32px}.bet-ring .tiny-chip{width:24px;height:24px;font-size:8px}.adv-discard,.adv-shoe{top:22px;gap:4px;font-size:10px;flex-direction:column}.adv-discard{left:10px}.adv-shoe{right:12px}.adv-shoe-block{width:32px;height:43px}.adv-shoe-block::before{width:21px;height:26px;top:4px;left:4px}.adv-discard-stack{height:37px;width:25px}.adv-emblem{font-size:17px}.adv-status{font-size:12px;min-width:0}.adv-table .adv-dealer{max-width:65%;min-height:132px}.adv-table .adv-dealer .card{width:53px;height:75px}.adv-table .adv-dealer .cards{min-height:76px}.nav button{font-size:12px;padding:9px 7px}.summary .stat{min-width:0!important;padding:8px 9px}.summary .stat strong{font-size:18px}.adv-control-top .chips{justify-content:flex-start}.adv-table .adv-seat:nth-child(n){transform:none}}
+
+
+.wager-panel{margin-top:14px}.wager-panel h3{font-size:17px}.wager-pill{border-radius:20px;border:1px solid #576c4a;padding:4px 9px;color:#dfc587;font-size:12px;white-space:nowrap}.wager-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:19px}.wager-section{min-width:0}.wager-section h4{font-size:15px;margin:0 0 8px;color:#eee8d7}.wager-section p{font-size:13px;color:#b8cbbd;line-height:1.55}.wager-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:11px 0 8px}.wager-ladder div{border:1px solid #455b42;background:#0b2117;padding:8px 3px;border-radius:7px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}.wager-ladder span{font-size:10px;color:#c6d8ca;white-space:nowrap}.wager-ladder b{font-size:19px;color:#e3bd78}.wager-caption{font-size:11px!important;color:#a8b8ac!important}.wager-form{margin-top:13px}.wager-form label{display:block;color:#a7c3b0;font-size:12px;margin-bottom:5px}.wager-form>div{display:flex;gap:7px}.wager-form input{width:100%;min-width:0;border:1px solid #42614e;background:#0b1c15;border-radius:7px;color:#fff;padding:9px 10px}.wager-coach-output{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:10px 0 0;padding:9px;background:#0e2118;border:1px solid #344d3e;border-radius:8px}.wager-coach-output>span{font-size:12px;color:#c3dfc9;line-height:1.45}.wager-coach-output .primary{min-width:0;font-size:12px;padding:8px 10px;white-space:nowrap}.wager-payout{border:1px solid #354c3b;border-radius:8px;background:#0b1e16;padding:3px 11px;margin:0 0 8px}.wager-payout>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #2b4436;font-size:13px;padding:9px 0}.wager-payout>div:last-child{border:0}.wager-payout b{font-size:14px}.wager-last{margin-top:12px;border:1px solid #3b5948;border-radius:8px;padding:10px;background:#10251c}.wager-last>span{font-size:12px;color:#d9c897;display:block;margin-bottom:5px}.wager-last p{font-size:13px}.wager-details{border-top:1px solid #334b3d;margin-top:16px;padding-top:12px;color:#cddacf;font-size:13px;line-height:1.55}.wager-details summary{cursor:pointer;font-weight:650;color:#e0c895}.wager-details p{margin-top:8px}.adv-status{font-variant-numeric:tabular-nums}.wager-last .round-wager-result{font-size:18px;font-weight:800;margin:3px 0 4px;color:#ead6a1}@media(max-width:600px){.wager-grid{grid-template-columns:1fr}.wager-panel{padding:14px}.wager-ladder span{font-size:11px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="brand-mark">♠</div><div><h1>Blackjack 21</h1><small>Academia de cartas</small></div></div><nav class="nav" aria-label="Modo de juego"><button class="active" id="navGame">Mesa de blackjack</button><button id="navAdvanced">Mesa avanzada</button><button id="navPractice">Entrenar conteo</button></nav><div class="header-right"><span class="virtual">Fichas virtuales</span><button class="small-btn" id="helpBtn">Cómo jugar</button></div></header>
+<main class="wrap">
+<section id="game">
+<div class="summary"><div><h2>La mesa</h2><p>Juega contra la banca y sigue las cartas de cada mano.</p></div><div class="stats"><div class="stat"><span>Saldo virtual</span><strong class="gold" id="balance">1.000</strong></div><div class="stat"><span>Manos</span><strong id="rounds">0</strong></div><div class="stat"><span>Ganadas</span><strong id="wins">0</strong></div></div></div>
+<div class="game-grid"><div class="left">
+<div class="table" id="table"><div class="shoe"><div><b id="shoeCount">312 cartas</b><small id="shoeDecks">6 barajas</small></div><div class="shoe-stack"></div></div>
+<div class="dealer"><div class="hand-label">Banca <span class="total" id="dealerTotal">—</span></div><div class="cards" id="dealerCards"></div></div>
+<div class="table-brand"><div class="title">♠ BLACKJACK ♠</div><div class="rule">Blackjack paga 3 a 2 · Banca se planta en 17</div></div>
+<div class="message" id="gameMessage" role="status" aria-live="polite">Elige tus fichas y reparte.</div>
+<div class="player"><div class="hands" id="playerHands"></div></div>
+</div>
+<div class="controls"><div class="control-top"><span>Apuesta actual <strong id="bet">25</strong></span><button id="clearBet" class="small-btn">Borrar apuesta</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="chips" aria-label="Fichas"><button class="chip" data-chip="5">5</button><button class="chip c10" data-chip="10">10</button><button class="chip c25" data-chip="25">25</button><button class="chip c50" data-chip="50">50</button><button class="chip c100" data-chip="100">100</button></div><button class="primary" id="deal">Repartir</button></div>
+<div class="actions"><button class="action" id="hit">Pedir carta<small>H</small></button><button class="action" id="stand">Plantarse<small>S</small></button><button class="action" id="double">Doblar<small>D</small></button><button class="action" id="split">Dividir<small>P</small></button></div>
+<div class="bottomline"><span>Atajos: H · S · D · P · Espacio para repartir</span><span id="roundNote">Sin dinero real</span></div></div></div>
+<aside class="sidebar"><div class="panel"><div class="panel-title"><h3>Conteo Hi-Lo</h3><label class="switch">Mostrar <input type="checkbox" id="showCount" checked></label></div>
+<div class="count-grid"><div class="countbox"><span>Conteo corriente</span><strong id="running">0</strong></div><div class="countbox"><span>Conteo real</span><strong id="trueCount">0,0</strong></div></div>
+<div style="margin-top:15px"><div class="spread"><span>Cartas usadas</span><span id="penetration">0%</span></div><div class="meter"><div id="progressBar" style="width:0%"></div></div><div class="spread"><span>Barajas restantes</span><b id="remainingDecks">6,0</b></div></div>
+<div class="legend"><div>2 – 6<b class="plus">+1</b></div><div>7 – 9<b class="neutral">0</b></div><div>10 – A<b class="minus">−1</b></div></div>
+<div class="hint">Suma únicamente las cartas visibles. El conteo real divide el corriente por las barajas que quedan.</div>
+<form class="verify" id="verifyForm"><input type="number" step="1" id="guess" placeholder="Tu conteo" aria-label="Tu conteo"><button class="small-btn" type="submit">Comprobar</button></form><div class="feedback" id="countFeedback" aria-live="polite"></div></div>
+<div class="panel settings"><div class="panel-title"><h3>Configuración</h3></div><label for="deckSelect">Número de barajas</label><select id="deckSelect"><option value="1">1 baraja</option><option value="2">2 barajas</option><option value="4">4 barajas</option><option value="6" selected>6 barajas</option><option value="8">8 barajas</option></select><button class="small-btn" id="shuffle">Barajar de nuevo</button><button class="small-btn" id="reset">Reiniciar sesión</button></div>
+<div class="panel"><div class="panel-title"><h3>Últimas manos</h3></div><ul id="history" class="history"><li>Aún no has jugado ninguna mano.</li></ul></div></aside></div>
+</section>
+<section class="hidden" id="practice"><div class="summary"><div><h2>Entrenamiento Hi-Lo</h2><p>Ejercita la memoria y la precisión sin apostar.</p></div><div class="stats"><div class="stat"><span>Aciertos</span><strong id="trainingRight">0</strong></div><div class="stat"><span>Intentos</span><strong id="trainingAttempts">0</strong></div><div class="stat"><span>Precisión</span><strong class="gold" id="trainingAcc">—</strong></div></div></div>
+<div class="practice-grid"><div><div class="table practice-table"><h2 id="practiceQuestion">¿Cuánto suman estas cartas?</h2><div class="cards" id="practiceCards"></div><div class="message" id="practiceMessage" aria-live="polite">Selecciona la suma Hi-Lo de las cartas.</div><div class="training-actions" id="practiceChoices"></div><button class="primary" id="nextPractice">Siguiente</button></div></div>
+<aside class="sidebar"><div class="panel"><div class="panel-title"><h3>Ejercicios</h3></div><div class="settings"><label for="trainingMode">Tipo de práctica</label><select id="trainingMode"><option value="single">Una carta</option><option value="pair" selected>Dos cartas</option><option value="four">Cuatro cartas</option><option value="sequence">Secuencia acumulada</option></select></div><div class="legend"><div>2 – 6<b class="plus">+1</b></div><div>7 – 9<b class="neutral">0</b></div><div>10 – A<b class="minus">−1</b></div></div><p class="hint" id="practiceHelp">Suma los valores de las dos cartas y selecciona el resultado. No necesitas calcular los puntos del blackjack.</p><div class="countbox" style="margin-top:15px"><span>Racha de aciertos</span><strong id="streak">0</strong></div><button class="small-btn" id="resetPractice" style="width:100%;margin-top:12px">Reiniciar entrenamiento</button></div><div class="panel"><div class="panel-title"><h3>El sistema Hi-Lo</h3></div><p class="hint">Las cartas bajas cuentan +1, las cartas intermedias 0 y las cartas altas −1. Comienza en cero e incorpora solo las cartas que ves. El ejercicio de secuencia te permite recordar el total de todas las rondas.</p></div></aside></div></section>
+<section id="advanced" class="hidden">
+<div class="summary"><div><h2>Mesa avanzada</h2><p>Observa la mesa entera, sigue cada carta y mantén el conteo en tu cabeza.</p></div><div class="stats"><div class="stat"><span>Fichas virtuales</span><strong class="gold" id="advBalance">1.000</strong></div><div class="stat"><span>Rondas</span><strong id="advRounds">0</strong></div><div class="stat"><span>Precisión Hi-Lo</span><strong id="advAccuracy">—</strong></div></div></div>
+<div class="advanced-grid">
+<div class="adv-left">
+<div class="adv-table" id="advTable" aria-label="Mesa avanzada de blackjack">
+ <div class="adv-discard"><div class="adv-discard-stack"></div><span>Descarte<br><b id="advDiscardText">0 cartas</b></span></div>
+ <div class="adv-shoe"><div class="adv-shoe-block"></div><span>Zapato<br><b id="advShoeText">6 barajas</b></span></div>
+ <div class="adv-dealer" id="advDealer"><div class="hand-label">Crupier <span id="advDealerTotal" class="total hidden">—</span></div><div class="cards" id="advDealerCards"></div></div>
+ <div class="adv-rail"><div class="adv-emblem">♠ &nbsp; BLACKJACK &nbsp; 21 &nbsp; ♠</div><div class="adv-rule">Blackjack 3:2 · Banca se planta en 17</div><div class="adv-status" id="advStatus" role="status" aria-live="polite">La mesa está lista.</div></div>
+ <div class="adv-seats" id="advSeats" style="--seat-count:5"></div>
+</div>
+<div class="controls adv-controls">
+ <div class="adv-control-top"><div class="adv-control-label" id="advBetWrap">Apuesta virtual <strong id="advBet">25</strong></div><div class="chips" id="advChips"><button class="chip" data-adv-chip="5">5</button><button class="chip c10" data-adv-chip="10">10</button><button class="chip c25" data-adv-chip="25">25</button><button class="chip c50" data-adv-chip="50">50</button><button class="chip c100" data-adv-chip="100">100</button><button class="small-btn" id="advClearBet">Borrar</button></div><div class="adv-main-action"><button class="primary" id="advDeal">Repartir</button><button class="small-btn hidden" id="advPause">Pausar</button><button class="small-btn hidden" id="advProceed">Ir al reto</button></div></div>
+ <div class="actions" id="advPlayerActions"><button class="action" id="advHit">Pedir carta<small>H</small></button><button class="action" id="advStand">Plantarse<small>S</small></button><button class="action" id="advDouble">Doblar<small>D</small></button><button class="action" id="advSplit">Dividir<small>P</small></button></div>
+ <div class="bottomline"><span>H · S · D · P · Espacio para repartir</span><span id="advResultText">Simulación sin dinero real</span></div>
+</div>
+<section class="panel wager-panel">
+ <div class="panel-title"><h3>Entrenador de apuestas virtuales</h3><span class="wager-pill">Solo simulación</span></div>
+ <div class="wager-grid">
+  <div class="wager-section"><h4>Elige tu apuesta antes de repartir</h4><p>El TC indica la concentración relativa de cartas altas. Un TC positivo puede ser más favorable, pero no predice la próxima carta ni garantiza beneficios.</p>
+   <div class="wager-ladder"><div><span>TC ≤ 0</span><b>5</b></div><div><span>TC +1</span><b>10</b></div><div><span>TC +2</span><b>15</b></div><div><span>TC +3</span><b>20</b></div><div><span>TC ≥ +4</span><b>25</b></div></div>
+   <p class="wager-caption">Escala didáctica de fichas, no una estrategia optimizada. Utilizamos el entero inferior de tu TC.</p>
+   <form id="advCoachForm" class="wager-form"><label for="advCoachTC">Tu estimación del TC</label><div><input id="advCoachTC" type="number" step="any" placeholder="Ej. 2,5" autocomplete="off" required><button class="small-btn" id="advCoachCalc" type="submit">Calcular</button></div></form>
+   <div class="wager-coach-output"><span id="advCoachText" role="status">Introduce tu TC estimado para practicar.</span><button class="primary" id="advCoachApply" disabled>Usar fichas</button></div>
+  </div>
+  <div class="wager-section"><h4>¿Cómo se paga una mano?</h4>
+   <div class="wager-payout"><div><span>Ganas una mano</span><b class="plus">+1×</b></div><div><span>Blackjack natural</span><b class="plus">+1,5×</b></div><div><span>Empatas con la banca</span><b>0</b></div><div><span>Pierdes o te pasas</span><b class="minus">−1×</b></div></div>
+   <p class="wager-caption">Beneficio neto respecto a lo apostado. La ficha original también se devuelve al ganar o empatar.</p>
+   <div class="wager-last" id="advCoachReport"><span>Última ronda</span><p>Apuesta, juega y comprueba el resultado aquí.</p></div>
+  </div>
+ </div>
+ <details class="wager-details"><summary>Cómo tomar mejores decisiones en esta simulación</summary><p>Primero aprende la estrategia básica: evita pasarte cuando la banca muestra una carta baja, y pide con manos bajas cuando la banca muestra una carta fuerte. Las decisiones con ases, pares, dobles y divisiones dependen de la carta visible de la banca y de las reglas. Un conteo positivo no significa que debas pedir carta o plantarte automáticamente. Cambiar la apuesta no altera la probabilidad de ganar esa mano; solo cambia el importe que puedes ganar o perder. Esta mesa no enseña un sistema garantizado para ganar.</p></details>
+</section>
+</div>
+<aside class="sidebar">
+ <div class="panel adv-count-panel">
+  <div class="panel-title"><h3>Conteo de cartas</h3><label class="switch">Tutor <input id="advTutor" type="checkbox" aria-label="Mostrar conteo del tutor"></label></div>
+  <div class="adv-count-state" id="advCountState">Conteo oculto · modo examen</div>
+  <div class="count-grid"><div class="countbox"><span>Corriente (RC)</span><strong id="advRC">••</strong></div><div class="countbox"><span>Real (TC)</span><strong id="advTC">••</strong></div></div>
+  <div class="adv-progress"><span>Cartas usadas</span><strong id="advUsed">0%</strong></div><div class="meter"><div id="advMeter" style="width:0%"></div></div>
+  <div class="adv-progress"><span>Barajas restantes</span><strong id="advDeckRemaining">6 aprox.</strong></div>
+  <form id="advCountForm" class="adv-quiz">
+   <h4 id="advQuizTitle">Comprobación de conteo</h4>
+   <div id="advQuizHelp" class="hint">Al acabar cada ronda, podrás comprobar el conteo acumulado desde el último barajado.</div>
+   <div id="advQuizFields" class="hidden">
+    <div class="adv-timer-row" id="advTimerRow"><span>Tiempo para responder</span><strong id="advTimer">15 s</strong></div><div class="adv-timer-bar" id="advTimerTrack"><div id="advTimerFill"></div></div>
+    <label for="advGuess">Conteo corriente acumulado (RC)</label><input id="advGuess" type="number" step="1" autocomplete="off" placeholder="Ej. −2, 0, +5">
+    <label class="hidden" id="advTCLabel" for="advGuessTC">Conteo real aproximado (TC)</label><input class="hidden" id="advGuessTC" type="number" step="any" placeholder="Ej. 1,5">
+    <div class="adv-form-buttons"><button class="primary" id="advCheck" type="submit">Comprobar</button><button class="small-btn" type="button" id="advSkip">Omitir</button></div>
+   </div>
+   <div id="advFeedback" class="feedback" aria-live="polite"></div><div id="advReview" class="adv-correction hidden"></div>
+  </form>
+  <div class="adv-metrics"><div class="adv-metric"><span>Racha</span><strong id="advStreak">0</strong></div><div class="adv-metric"><span>Aciertos</span><strong id="advCorrect">0 / 0</strong></div></div>
+ </div>
+ <div class="panel"><div class="panel-title"><h3>Configuración de mesa</h3></div><div class="adv-settings-grid">
+  <div><label for="advSeatCount">Asientos</label><select id="advSeatCount"><option value="3">3 jugadores</option><option value="5" selected>5 jugadores</option><option value="7">7 jugadores</option></select></div>
+  <div><label for="advMode">Tu papel</label><select id="advMode"><option value="play" selected>Jugador</option><option value="watch">Observador</option></select></div>
+  <div><label for="advDecks">Barajas</label><select id="advDecks"><option value="4">4 barajas</option><option selected value="6">6 barajas</option><option value="8">8 barajas</option></select></div>
+  <div><label for="advSpeed">Ritmo del crupier</label><select id="advSpeed"><option value="850">Lento</option><option value="430" selected>Realista</option><option value="180">Rápido</option></select></div>
+  <div><label for="advTimerSetting">Tiempo del reto</label><select id="advTimerSetting"><option value="0">Sin límite</option><option value="90">90 segundos</option><option value="60">60 segundos</option><option value="45" selected>45 segundos</option><option value="30">30 segundos</option><option value="20">20 segundos</option><option value="10">10 segundos</option><option value="5">5 segundos</option></select></div>
+  <div><label for="advReviewSeconds">Repaso final de cartas</label><select id="advReviewSeconds"><option value="0">Hasta que yo decida</option><option value="5">5 segundos</option><option value="10" selected>10 segundos</option><option value="15">15 segundos</option><option value="30">30 segundos</option></select></div><div><label for="advCut">Corte del zapato</label><select id="advCut"><option value="0.5">50% usado</option><option value="0.65">65% usado</option><option value="0.75" selected>75% usado</option><option value="0.8">80% usado</option></select></div>
+ </div><label class="adv-config-check"><input id="advShowTotals" type="checkbox" checked> Mostrar puntos de cada mano</label><label class="adv-config-check"><input id="advBlind" type="checkbox" checked> Retirar cartas antes de preguntar</label><label class="adv-config-check"><input id="advTestTC" type="checkbox"> Preguntar también el conteo real</label><div class="settings"><button id="advShuffle" class="small-btn">Barajar zapato</button><button id="advReset" class="small-btn">Reiniciar entrenamiento</button></div></div>
+ <div class="panel"><div class="panel-title"><h3>Hi-Lo</h3></div><div class="legend"><div>2 – 6<b class="plus">+1</b></div><div>7 – 9<b class="neutral">0</b></div><div>10 – A<b class="minus">−1</b></div></div><p class="adv-lesson">Mantén un único total acumulado de todas las cartas visibles, incluidas las de los demás jugadores. <b>No cuentes la carta tapada</b> hasta que el crupier la revele. Se reinicia en cero al barajar.</p><p class="hint">TC = RC ÷ barajas restantes. El conteo no predice la próxima carta ni garantiza ganar.</p></div>
+ <div class="panel"><div class="panel-title"><h3>Últimos retos</h3></div><div id="advHistory"><p class="hint">Aún no has realizado ningún reto.</p></div></div>
+</aside>
+</div>
+</section>
+
+</main>
+<dialog id="help" class="help"><h2>Cómo jugar</h2><h3>La mesa de blackjack</h3><p>Tu objetivo es acercarte a 21 sin pasarte y superar a la banca. El as vale 1 u 11; las figuras valen 10. Un blackjack natural (as y carta de valor 10 en las dos primeras cartas) paga 3:2. La banca se planta en cualquier 17. Puedes dividir una vez las cartas de igual valor y doblar tras las dos primeras cartas. Al dividir ases, se recibe una carta por mano.</p><h3>Entrenamiento de conteo</h3><p>En el método Hi-Lo, las cartas 2–6 valen +1, las de 7–9 valen 0 y las cartas 10, J, Q, K y A valen −1. El conteo vuelve a cero al barajar. Oculta el contador cuando quieras practicar de memoria y comprueba tu resultado.</p><h3>Mesa avanzada</h3><p>Elige hasta siete asientos, juega u observa a los jugadores simulados. Las cartas se reparten una por una y el contador está oculto por defecto. Al finalizar cada ronda, escribe tu conteo acumulado. Las preguntas con tutor activo no puntúan; puedes activar el TC, ocultar los puntos y ajustar el tiempo de respuesta. El corte del zapato se aplica entre rondas, sujeto a una reserva mínima de cartas. Por defecto tienes 10 segundos para repasar las cartas y 45 para comprobar el conteo. Puedes configurar el repaso manual, sin límite, y pulsar Ir al reto. El entrenador de apuestas permite ensayar una escala virtual según tu TC estimado.</p><h3>Reglas de esta simulación</h3><p>Se baraja automáticamente cuando queda aproximadamente un cuarto del zapato, siempre entre rondas. No hay seguro, rendición ni dinero real. El conteo es un ejercicio de memoria y no garantiza ganar.</p><form method="dialog"><button class="small-btn">Cerrar</button></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const suits=['♠','♥','♣','♦'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const number=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2}),decimal=n=>n.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+const value=c=>c.r==='A'?11:Math.min(Number(c.r)||10,10);
+const hilo=c=>c.r==='A'||value(c)===10?-1:value(c)<=6?1:0;
+function total(cards){let score=0,aces=0;for(const c of cards){score+=value(c);if(c.r==='A')aces++}while(score>21&&aces){score-=10;aces--}return score}
+function deck(n){const cards=[];for(let i=0;i<n;i++)for(const r of ranks)for(const s of suits)cards.push({r,s});for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}return cards}
+function cardHTML(c,hidden=false){if(hidden)return '<div class="card back" aria-label="Carta oculta"><span class="suit">♠</span></div>';return '<div class="card '+('♥♦'.includes(c.s)?'red':'')+'" aria-label="'+c.r+' '+c.s+'"><span class="corner">'+c.r+'<span>'+c.s+'</span></span><span class="suit">'+c.s+'</span><span class="corner bottom">'+c.r+'<span>'+c.s+'</span></span></div>'}
+const empties='<div class="empty-card"></div><div class="empty-card"></div>';
+let shoe=[],decks=6,rc=0,balance=1000,bet=25,rounds=0,wins=0,history=[],dealer=[],hands=[],active=0,phase='bet',holeHidden=false,msg='Elige tus fichas y reparte.',msgType='',roundNote='Sin dinero real';
+function newShoe(){shoe=deck(decks);rc=0;$('countFeedback').textContent='';$('guess').value=''}
+function draw(visible=true){if(!shoe.length)throw Error('Zapato agotado');const c=shoe.pop();if(visible)rc+=hilo(c);$('countFeedback').textContent='';return c}
+function setMessage(t,type=''){msg=t;msgType=type}
+function showSign(n){return n>0?'+'+number(n):number(n)}
+function render(){
+ $('balance').textContent=number(balance);$('bet').textContent=number(bet);$('rounds').textContent=rounds;$('wins').textContent=wins;
+ $('shoeCount').textContent=shoe.length+' cartas';$('shoeDecks').textContent=decks+(decks===1?' baraja':' barajas');
+ $('dealerCards').innerHTML=dealer.length?dealer.map((c,i)=>cardHTML(c,i===1&&holeHidden)).join(''):empties;
+ $('dealerTotal').textContent=dealer.length?(holeHidden?total([dealer[0]]):total(dealer)):'—';
+ $('playerHands').innerHTML=hands.length?hands.map((h,i)=>'<div class="player-hand '+(phase==='player'&&i===active&&hands.length>1?'active':'')+'"><div class="hand-label">'+(hands.length>1?'Mano '+(i+1):'Tu mano')+' <span class="total">'+total(h.cards)+'</span></div><div class="cards">'+h.cards.map(c=>cardHTML(c)).join('')+'</div><div class="bet-dot">'+number(h.bet)+' fichas'+(h.status?' · '+h.status:'')+'</div></div>').join(''):'<div class="player-hand"><div class="hand-label">Tu mano <span class="total">—</span></div><div class="cards">'+empties+'</div></div>';
+ $('gameMessage').textContent=msg;$('gameMessage').className='message '+msgType;
+ const playing=phase==='player';const idle=phase==='bet'||phase==='done';const h=hands[active];
+ $('deal').textContent=phase==='done'?'Siguiente mano':'Repartir';$('deal').disabled=!idle||bet<=0||bet>balance;
+ $('hit').disabled=!playing||!h||total(h.cards)>=21;$('stand').disabled=!playing;
+ $('double').disabled=!playing||!h||h.cards.length!==2||balance<h.bet||h.splitAces;
+ $('split').disabled=!playing||!h||hands.length!==1||h.cards.length!==2||value(h.cards[0])!==value(h.cards[1])||balance<h.bet;
+ document.querySelectorAll('.chip').forEach(b=>b.disabled=!idle||bet+Number(b.dataset.chip)>balance);
+ $('clearBet').disabled=!idle||bet===0;$('shuffle').disabled=!idle;$('reset').disabled=!idle;$('deckSelect').disabled=!idle;
+ $('running').textContent=$('showCount').checked?showSign(rc):'••';$('trueCount').textContent=$('showCount').checked?decimal(rc/Math.max(shoe.length/52,.25)):'••';
+ const used=100*(1-shoe.length/(decks*52));$('penetration').textContent=Math.round(used)+'%';$('progressBar').style.width=used+'%';$('remainingDecks').textContent=decimal(shoe.length/52);
+ $('roundNote').textContent=roundNote;
+ $('history').innerHTML=history.length?history.slice(0,8).map(x=>'<li><span class="badge '+(x.delta>0?'outwin':x.delta<0?'outloss':'')+'"></span><span>'+x.result+'</span><span class="out">'+showSign(x.delta)+'</span></li>').join(''):'<li>Aún no has jugado ninguna mano.</li>';
+}
+function reveal(){if(holeHidden){rc+=hilo(dealer[1]);holeHidden=false;$('countFeedback').textContent=''}}
+function deal(){
+ if(!['bet','done'].includes(phase)||bet<=0||bet>balance)return;
+ roundNote='Sin dinero real';if(shoe.length<=Math.max(24,decks*52*.25)){newShoe();roundNote='Zapato recién barajado'}
+ balance-=bet;dealer=[];hands=[{cards:[],bet,status:'',splitAces:false}];active=0;phase='player';holeHidden=true;
+ hands[0].cards.push(draw());dealer.push(draw());hands[0].cards.push(draw());dealer.push(draw(false));
+ setMessage('Tu turno: pide carta, plántate, dobla o divide.');
+ if(total(hands[0].cards)===21||total(dealer)===21)finish();
+ else render();
+}
+function finish(){
+ reveal();const dealerBJ=dealer.length===2&&total(dealer)===21;
+ const anyNeeds=hands.some(h=>total(h.cards)<=21&&!(hands.length===1&&h.cards.length===2&&total(h.cards)===21));
+ if(anyNeeds&&!dealerBJ){while(total(dealer)<17){dealer.push(draw())}}
+ let net=0,results=[];
+ for(const h of hands){const p=total(h.cards),d=total(dealer),natural=hands.length===1&&h.cards.length===2&&p===21;let payoff=0;
+ if(p>21){h.status='Te pasaste'}else if(natural&&dealerBJ){payoff=h.bet;h.status='Empate'}else if(natural){payoff=h.bet*2.5;h.status='Blackjack'}else if(dealerBJ){h.status='Pierdes'}else if(d>21||p>d){payoff=h.bet*2;h.status='Ganas'}else if(p===d){payoff=h.bet;h.status='Empate'}else h.status='Pierdes';
+ balance+=payoff;const delta=payoff-h.bet;net+=delta;rounds++;if(delta>0)wins++;results.push(h.status);history.unshift({result:h.status+' · '+p+' vs '+d,delta});}
+ phase='done';setMessage(results.join(' / ')+' · '+(net>0?'+'+number(net)+' fichas':net<0?number(net)+' fichas':'sin cambios'),net>0?'win':net<0?'loss':'');if(balance<bet)bet=Math.min(balance,25);if(balance<=0){setMessage('Sin fichas. Reinicia la sesión para seguir practicando.','loss');bet=0}render()
+}
+function nextHand(){if(active+1<hands.length){active++;if(total(hands[active].cards)>=21||hands[active].splitAces){nextHand();return}setMessage('Turno de la mano '+(active+1));render()}else finish()}
+function hit(){if(phase!=='player'||$('hit').disabled)return;const h=hands[active];h.cards.push(draw());if(total(h.cards)>=21){nextHand()}else{setMessage('Tu turno · '+total(h.cards)+' puntos');render()}}
+function stand(){if(phase==='player')nextHand()}
+function double(){if(phase!=='player'||$('double').disabled)return;const h=hands[active];balance-=h.bet;h.bet*=2;h.cards.push(draw());nextHand()}
+function split(){if(phase!=='player'||$('split').disabled)return;const h=hands[0],a=h.cards[0],b=h.cards[1],splitAces=a.r==='A'&&b.r==='A';balance-=h.bet;hands=[{cards:[a,draw()],bet:h.bet,status:'',splitAces},{cards:[b,draw()],bet:h.bet,status:'',splitAces}];active=0;if(splitAces||total(hands[0].cards)>=21)nextHand();else{setMessage('Mano dividida. Juega la primera.');render()}}
+function clearTable(){dealer=[];hands=[];active=0;phase='bet';holeHidden=false;setMessage('Elige tus fichas y reparte.')}
+$('deal').onclick=deal;$('hit').onclick=hit;$('stand').onclick=stand;$('double').onclick=double;$('split').onclick=split;
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(!b.disabled){bet+=Number(b.dataset.chip);render()}})
+$('clearBet').onclick=()=>{if(!$('clearBet').disabled){bet=0;render()}};
+$('shuffle').onclick=()=>{if($('shuffle').disabled)return;newShoe();clearTable();roundNote='Zapato recién barajado';render()};
+$('deckSelect').onchange=()=>{decks=Number($('deckSelect').value);newShoe();clearTable();roundNote='Zapato recién barajado';render()};
+$('reset').onclick=()=>{balance=1000;bet=25;rounds=0;wins=0;history=[];newShoe();clearTable();roundNote='Sin dinero real';render()};
+$('showCount').onchange=()=>{$('countFeedback').textContent='';render()};
+$('verifyForm').onsubmit=e=>{e.preventDefault();if($('guess').value==='')return;const guess=Number($('guess').value);$('countFeedback').textContent=guess===rc?'¡Correcto! Llevas el conteo exacto.':'El conteo es '+showSign(rc)+'. Tu respuesta: '+showSign(guess)+'.'};
+$('helpBtn').onclick=()=>$('help').showModal();
+let mode='game';
+function changeMode(m){mode=m;$('advanced').classList.toggle('hidden',m!=='advanced');$('navAdvanced').classList.toggle('active',m==='advanced');$('game').classList.toggle('hidden',m!=='game');$('practice').classList.toggle('hidden',m!=='practice');$('navGame').classList.toggle('active',m==='game');$('navPractice').classList.toggle('active',m==='practice');if(m==='practice'&&!practiceCards.length)nextPractice()}
+$('navAdvanced').onclick=()=>changeMode('advanced');$('navGame').onclick=()=>changeMode('game');$('navPractice').onclick=()=>changeMode('practice');
+let pDeck=deck(1),practiceCards=[],attempts=0,right=0,streak=0,sequence=0,step=0,answer=0,answered=false;
+function pDraw(){if(!pDeck.length)pDeck=deck(1);return pDeck.pop()}
+function updatePracticeStats(){$('trainingRight').textContent=right;$('trainingAttempts').textContent=attempts;$('trainingAcc').textContent=attempts?Math.round(right/attempts*100)+'%':'—';$('streak').textContent=streak}
+function nextPractice(){const mode=$('trainingMode').value;const n=mode==='single'?1:mode==='pair'?2:mode==='four'?4:1;practiceCards=Array.from({length:n},pDraw);const sum=practiceCards.reduce((s,c)=>s+hilo(c),0);let min=-n,max=n;
+ if(mode==='sequence'){if(step===10){step=0;sequence=0;}sequence+=sum;step++;answer=sequence;$('practiceQuestion').textContent='¿Cuál es tu conteo acumulado?';$('practiceMessage').textContent='Carta '+step+' de 10 · '+(step===1?'Empieza en cero.':'Continúa desde la carta anterior.');min=-step;max=step;}
+ else{answer=sum;$('practiceQuestion').textContent=n===1?'¿Qué valor Hi-Lo tiene esta carta?':'¿Cuánto suman estas cartas?';$('practiceMessage').textContent='Elige la suma Hi-Lo.'}
+ $('practiceMessage').className='message';$('practiceCards').innerHTML=practiceCards.map(c=>cardHTML(c)).join('');answered=false;$('nextPractice').disabled=true;
+ $('practiceChoices').innerHTML=mode==='sequence'?'<form id="seqForm" class="verify" style="margin:0"><input id="seqInput" type="number" step="1" placeholder="Conteo acumulado" required aria-label="Conteo acumulado"><button class="small-btn">Comprobar</button></form>':Array.from({length:max-min+1},(_,i)=>'<button class="action" data-answer="'+(min+i)+'">'+showSign(min+i)+'</button>').join('');
+ if(mode==='sequence'){$('seqForm').onsubmit=e=>{e.preventDefault();submitPractice(Number($('seqInput').value))}}
+ else document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>submitPractice(Number(b.dataset.answer)));
+}
+function submitPractice(x){if(answered)return;answered=true;attempts++;if(x===answer){right++;streak++;$('practiceMessage').textContent='¡Correcto! '+showSign(answer);$('practiceMessage').className='message win'}else{streak=0;$('practiceMessage').textContent='La respuesta era '+showSign(answer);$('practiceMessage').className='message loss'}updatePracticeStats();$('nextPractice').disabled=false;document.querySelectorAll('#practiceChoices button,#practiceChoices input').forEach(b=>b.disabled=true)}
+function resetPractice(){attempts=0;right=0;streak=0;sequence=0;step=0;pDeck=deck(1);updatePracticeStats();nextPractice()}
+$('trainingMode').onchange=()=>{sequence=0;step=0;pDeck=deck(1);const m=$('trainingMode').value;$('practiceHelp').textContent=m==='sequence'?'Recuerda el total de todas las cartas. Cada diez cartas, empiezas una secuencia desde cero.':'Suma los valores Hi-Lo de las cartas y selecciona el resultado.';nextPractice()};
+$('nextPractice').onclick=nextPractice;$('resetPractice').onclick=resetPractice;
+document.addEventListener('keydown',e=>{if(e.repeat||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)||(e.key===' '&&document.activeElement.tagName==='BUTTON')||$('help').open||mode!=='game')return;const k=e.key.toLowerCase();const actions={'h':hit,'s':stand,'d':double,'p':split,' ':deal};if(actions[k]){e.preventDefault();actions[k]()}});
+newShoe();render();updatePracticeStats();
+
+/* Expanded table: independent shoe, chronological reveals, timed count checks. */
+const A=(()=>{
+ const e=id=>document.getElementById(id);
+ const names=['Álex','Nora','Dani','Leo','Mara','Vera','Hugo'];
+ let n=5,numDecks=6,shoe=[],running=0,table=[],dealerCards=[],roundCards=[],startRC=0,hidden=false,swept=false,phase='ready',currentSeat=-1,currentHand=-1,latest=null,ownIndex=2,playerBalance=1000,bet=25,round=0,correct=0,attempt=0,streakCount=0,logs=[],turnMessage='La mesa está lista. Pulsa Repartir.',lastResult='Simulación sin dinero real',isPaused=false,assisted=false,timer=null,timerRemaining=0,timerLimit=0,quizResult=null,roundToken=0,pendingHuman=null,finalReviewRemaining=0,skipFinalReview=false,coachAmount=null,coachTC=null,coachReport=null;
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const isObserver=()=>e('advMode').value==='watch';
+ const atRest=()=>['ready','review'].includes(phase);
+ const userSeat=()=>table[ownIndex];
+ const hMake=(cards=[],wager=25,splitAces=false)=>({cards,wager,splitAces,outcome:'',payout:0,done:false});
+ function createSeats(){n=Number(e('advSeatCount').value);ownIndex=Math.floor(n/2);table=Array.from({length:n},(_,i)=>({name:i===ownIndex&&!isObserver()?'Tú':names[i],human:i===ownIndex&&!isObserver(),hands:[],status:'',wager:0}));}
+ function clearCards(){dealerCards=[];hidden=false;swept=false;latest=null;currentSeat=-1;currentHand=-1;roundCards=[];quizResult=null;createSeats();}
+ function reshuffle(){coachAmount=null;coachTC=null;coachReport=null;e('advCoachTC').value='';numDecks=Number(e('advDecks').value);shoe=deck(numDecks);running=0;startRC=0;clearCards();turnMessage='Zapato barajado. Empieza el conteo en cero.';phase='ready';}
+ function unlock(){isPaused=false;}
+ function init(resetStats=false){if(resetStats){playerBalance=1000;bet=25;round=0;correct=0;attempt=0;streakCount=0;logs=[];}stopTimer();roundToken++;unlock();assisted=false;reshuffle();render();}
+ function displayCard(c,faceDown=false){return cardHTML(c,faceDown).replace('class="card','class="card'+(c===latest&&!swept?' new-card':''));}
+ function handMarkup(h,seatIndex,handIndex){
+  let showTotal=e('advShowTotals').checked&&h.cards.length&&!swept;
+  let cards=swept?'<span class="adv-placeholder" aria-label="Cartas retiradas"></span>':h.cards.length?h.cards.map(c=>displayCard(c)).join(''):'<span class="adv-placeholder"></span>';
+  let result=h.outcome||((showTotal)?total(h.cards)+' puntos':h.done?'Plantado':'');
+  let klass=h.outcome?(h.payout>h.wager?'won':h.payout<h.wager?'lost':''):'';
+  return '<div class="adv-hand '+(seatIndex===currentSeat&&handIndex===currentHand&&phase==='human'?'is-current':'')+'"><div class="adv-cardline">'+cards+'</div><div class="adv-result '+klass+'">'+result+'</div></div>';
+ }
+ function seatMarkup(s,i){
+  let hands=s.hands.length?s.hands.map((h,j)=>handMarkup(h,i,j)).join(''):'<div class="adv-hand"><div class="adv-cardline"><span class="adv-placeholder"></span><span class="adv-placeholder" style="margin-left:-17px"></span></div><div class="adv-result">'+(s.human?'Tu asiento':'')+'</div></div>';
+  let chip=s.wager?'<div class="tiny-chip">'+number(s.wager)+'</div>':'';
+  return '<div class="adv-seat '+(i===currentSeat?'is-turn ':'')+(s.human?'is-user':'')+'" aria-label="Asiento '+(i+1)+', '+s.name+'"><div class="adv-person">'+(s.human?'TÚ':s.name.slice(0,1))+'</div><div class="adv-seat-name"><span class="seat-index">'+(i+1)+'.</span> '+s.name+'</div><div class="adv-seat-hands">'+hands+'</div><div class="bet-ring">'+chip+'</div><div class="adv-bet-label">'+(s.status||'&nbsp;')+'</div></div>';
+ }
+ function tc(){return running/Math.max(shoe.length/52,0.25)}
+ function cutReached(){return shoe.length<=Math.max(46,numDecks*52*(1-Number(e('advCut').value)))}
+ function practiceWager(tcValue){return Math.max(5,Math.min(25,(Math.floor(tcValue)+1)*5))}
+ function updateWagerCoach(){
+  const rest=atRest(),watch=isObserver(),canBet=rest&&!watch&&!cutReached();
+  e('advCoachTC').disabled=!canBet;e('advCoachCalc').disabled=!canBet;
+  e('advCoachApply').disabled=!canBet||coachAmount===null||coachAmount>playerBalance;
+  e('advCoachApply').textContent=coachAmount===null?'Usar fichas':'Usar '+number(coachAmount)+' fichas';
+  e('advCoachText').textContent=watch?'Selecciona Jugador para practicar apuestas.':cutReached()?'Se ha alcanzado el corte: baraja y comienza el conteo en cero.':!rest?'La apuesta solo puede cambiarse antes de repartir.':coachAmount===null?'Introduce tu TC estimado para practicar.':'TC estimado '+decimal(coachTC)+' → '+number(coachAmount)+' fichas en esta escala didáctica.';
+  let r=coachReport;
+  if(!r||r.net===null){e('advCoachReport').innerHTML='<span>Última ronda</span><p>Apuesta, juega y comprueba el resultado aquí.</p>';return;}
+  e('advCoachReport').innerHTML='<span>Última ronda · '+r.round+'</span><div class="round-wager-result '+(r.net>0?'plus':r.net<0?'minus':'')+'">'+showSign(r.net)+' fichas</div><p>Apuesta inicial: '+number(r.initial)+' · Total arriesgado: '+number(r.risked)+'<br>Fichas devueltas: '+number(r.returned)+'</p>'+(phase==='review'?'<p>TC antes de repartir: <b>'+decimal(r.tc)+'</b> · Escala didáctica: '+number(practiceWager(r.tc))+' fichas. Resultado individual, no prueba de una estrategia.</p>':'');
+ }
+ function approxRemaining(){return Math.max(0,Math.round(shoe.length/52*2)/2)}
+ function liveCount(){return e('advTutor').checked}
+ function setHidden(id,b){e(id).classList.toggle('hidden',b)}
+ function render(){
+  const rest=atRest(),hum=phase==='human',dealing=['dealing','bots','dealer','result'].includes(phase),quiz=phase==='quiz',review=phase==='review',watch=isObserver();
+  e('advBalance').textContent=number(playerBalance);e('advBet').textContent=number(bet);e('advRounds').textContent=round;e('advAccuracy').textContent=attempt?Math.round(correct/attempt*100)+'%':'—';e('advStreak').textContent=streakCount;e('advCorrect').textContent=correct+' / '+attempt;
+  e('advSeats').style.setProperty('--seat-count',String(n));e('advSeats').innerHTML=table.map(seatMarkup).join('');
+  e('advDealerCards').innerHTML=swept?'<div class="empty-card" aria-label="Cartas retiradas"></div>':dealerCards.length?dealerCards.map((c,i)=>displayCard(c,i===1&&hidden)).join(''):empties;
+  e('advDealerTotal').textContent=dealerCards.length?(hidden?total([dealerCards[0]]):total(dealerCards)):'—';setHidden('advDealerTotal',!(e('advShowTotals').checked&&dealerCards.length&&!swept));
+  e('advStatus').textContent=isPaused?'Mesa en pausa':turnMessage+(phase==='result'?(finalReviewRemaining===Infinity?' · Revisa y pulsa Ir al reto':' · Repaso: '+Math.ceil(finalReviewRemaining/1000)+' s'):'');
+  const used=numDecks*52-shoe.length;const committed=used-(swept?0:roundCards.length+(hidden?1:0));
+  e('advDiscardText').textContent=Math.max(0,committed)+' cartas';e('advShoeText').textContent=numDecks+' barajas';e('advUsed').textContent=Math.round(100*used/(numDecks*52))+'%';e('advMeter').style.width=(100*used/(numDecks*52))+'%';e('advDeckRemaining').textContent=(liveCount()?decimal(shoe.length/52):number(approxRemaining())+' aprox.');
+  e('advCountState').textContent=liveCount()?'Tutor activo · ronda asistida':'Conteo oculto · modo examen';e('advRC').textContent=liveCount()?showSign(running):'••';e('advTC').textContent=liveCount()?decimal(tc()):'••';
+  e('advResultText').textContent=lastResult;setHidden('advBetWrap',watch);setHidden('advChips',watch);setHidden('advPlayerActions',watch);
+  e('advDeal').textContent=rest&&cutReached()?'Barajar nuevo zapato':review?'Siguiente ronda':'Repartir';e('advDeal').disabled=!rest||(!cutReached()&&!watch&&(bet<=0||bet>playerBalance));
+  setHidden('advPause',!dealing);e('advPause').textContent=isPaused?'Reanudar':'Pausar';setHidden('advProceed',phase!=='result');
+  e('advClearBet').disabled=!rest||bet===0;document.querySelectorAll('[data-adv-chip]').forEach(x=>x.disabled=!rest||bet+Number(x.dataset.advChip)>playerBalance);
+  const hh=hum&&table[currentSeat]&&table[currentSeat].hands[currentHand];
+  e('advHit').disabled=!hh||total(hh.cards)>=21||hh.splitAces;
+  e('advStand').disabled=!hh;
+  e('advDouble').disabled=!hh||hh.cards.length!==2||hh.splitAces||playerBalance<hh.wager;
+  e('advSplit').disabled=!hh||table[currentSeat].hands.length!==1||hh.cards.length!==2||value(hh.cards[0])!==value(hh.cards[1])||playerBalance<hh.wager;
+  ['advSeatCount','advMode','advDecks','advCut','advShuffle','advReset','advBlind','advTestTC','advTimerSetting','advReviewSeconds'].forEach(id=>e(id).disabled=!rest);
+  e('advTutor').disabled=quiz;
+  setHidden('advQuizFields',!quiz);
+  e('advQuizHelp').textContent=quiz?'Introduce el total acumulado desde el último barajado, no solo el de esta ronda.':review?'Reto finalizado. Continúa con el mismo conteo para la siguiente ronda.':'Al acabar cada ronda, podrás comprobar el conteo acumulado desde el último barajado.';
+  setHidden('advTCLabel',!e('advTestTC').checked);setHidden('advGuessTC',!e('advTestTC').checked);
+  setHidden('advTimerRow',timerLimit===0);setHidden('advTimerTrack',timerLimit===0);
+  e('advQuizTitle').textContent=quiz?'¿Cuál es tu conteo?':'Comprobación de conteo';
+  if(!quizResult){e('advFeedback').textContent='';setHidden('advReview',true);}
+  else{e('advFeedback').textContent=quizResult.message;setHidden('advReview',false);e('advReview').innerHTML='Conteo al comenzar: <b>'+showSign(startRC)+'</b><br>Cartas de esta ronda: <b>'+showSign(running-startRC)+'</b><br>RC correcto: <b>'+showSign(running)+'</b> · TC: <b>'+decimal(tc())+'</b><div class="review-cards">'+roundCards.map(c=>'<span class="review-card '+('♥♦'.includes(c.s)?'red':'')+'">'+c.r+c.s+'</span>').join('')+'</div>'}
+  updateWagerCoach();
+  e('advHistory').innerHTML=logs.length?logs.slice(0,5).map(x=>'<div class="adv-history-line '+(x.ok?'good':x.ok===false?'bad':'')+'"><span>Ronda '+x.round+' · '+x.label+'</span><b>'+x.summary+'</b></div>').join(''):'<p class="hint">Aún no has realizado ningún reto.</p>';
+ }
+ async function waitStep(mult=1){
+  let remaining=Math.max(60,Number(e('advSpeed').value)*mult);
+  while(remaining>0){if(isPaused||mode!=='advanced'||document.hidden){await sleep(70);continue}let step=Math.min(remaining,70);await sleep(step);remaining-=step;}
+ }
+ async function waitFinalReview(){
+  skipFinalReview=false;const seconds=Number(e('advReviewSeconds').value);
+  finalReviewRemaining=seconds>0?seconds*1000:Infinity;render();
+  while(!skipFinalReview&&finalReviewRemaining>0){
+    if(isPaused||mode!=='advanced'||document.hidden||e('help').open){await sleep(100);continue}
+    const step=100;await sleep(step);if(finalReviewRemaining!==Infinity)finalReviewRemaining=Math.max(0,finalReviewRemaining-step);
+    e('advStatus').textContent=isPaused?'Mesa en pausa':turnMessage+(finalReviewRemaining===Infinity?' · Revisa y pulsa Ir al reto':' · Repaso: '+Math.ceil(finalReviewRemaining/1000)+' s');
+  }
+  isPaused=false;
+ }
+ function pull(visible=true){
+  if(!shoe.length)throw new Error('Zapato agotado');
+  const c=shoe.pop();latest=c;
+  if(visible){running+=hilo(c);roundCards.push(c)}
+  return c;
+ }
+ async function addCard(list,visible=true,mult=1){list.push(pull(visible));render();latest=null;await waitStep(mult)}
+ function revealHole(){if(hidden&&dealerCards.length>1){let c=dealerCards[1];running+=hilo(c);roundCards.push(c);latest=c;hidden=false;render();latest=null;}}
+ function outcome(h,d,blackjack,natural){
+  const p=total(h.cards);if(p>21)return[0,'Se pasa'];if(natural&&blackjack)return[h.wager,'Empate'];if(natural)return[h.wager*2.5,'Blackjack'];if(blackjack)return[0,'Pierde'];if(d>21||p>d)return[h.wager*2,'Gana'];if(p===d)return[h.wager,'Empate'];return[0,'Pierde'];
+ }
+ function humanDecision(){phase='human';turnMessage='Tu turno. Decide qué hacer con tu mano.';render();return new Promise(resolve=>{pendingHuman=resolve})}
+ function sendAction(x){if(phase!=='human'||!pendingHuman)return;const id='adv'+({hit:'Hit',stand:'Stand',double:'Double',split:'Split'}[x]);if(e(id).disabled)return;let resolve=pendingHuman;pendingHuman=null;phase='bots';render();resolve(x)}
+ function botAction(h,up,splitAllowed,seatIndex){
+  const p=total(h.cards),a=h.cards[0],b=h.cards[1],dealerValue=value(up);let raw=h.cards.reduce((s,c)=>s+value(c),0),soft=h.cards.some(c=>c.r==='A')&&raw===p;
+  if(h.cards.length===2&&splitAllowed&&a.r===b.r&&['A','8'].includes(a.r))return 'split';
+  if(h.splitAces||p>=21)return 'stand';
+  if(h.cards.length===2&&!soft&&((p===11&&dealerValue!==11)||(p===10&&dealerValue<10)||(p===9&&dealerValue>=3&&dealerValue<=6)))return 'double';
+  if(soft){if(p<=17)return 'hit';if(p===18&&dealerValue>=9)return 'hit';return 'stand'}
+  if(p<=11)return 'hit';if(p===12)return dealerValue>=4&&dealerValue<=6?'stand':'hit';if(p<=16)return dealerValue<=6?'stand':'hit';return 'stand'
+ }
+ async function playSeat(s,i){
+  currentSeat=i;s.status='En juego';
+  const actions={hit:'pide carta',stand:'se planta',double:'dobla',split:'divide'};
+  for(let j=0;j<s.hands.length;j++){
+   currentHand=j;let h=s.hands[j];
+   if(total(h.cards)===21||h.splitAces){h.done=true;continue}
+   while(total(h.cards)<21){
+    let act;
+    if(s.human){act=await humanDecision();}
+    else{phase='bots';turnMessage=s.name+' piensa…';render();await waitStep(1.05);act=botAction(h,dealerCards[0],s.hands.length===1,i)}
+    phase='bots';turnMessage=(s.human?'Tú':s.name)+' '+actions[act]+'.';render();
+    if(act==='stand'){h.done=true;await waitStep(.5);break}
+    if(act==='hit'){await waitStep(.2);await addCard(h.cards);if(total(h.cards)>=21){h.done=true;break}continue}
+    if(act==='double'){if(s.human)playerBalance-=h.wager;h.wager*=2;s.wager=s.hands.reduce((a,b)=>a+b.wager,0);await addCard(h.cards);h.done=true;break}
+    if(act==='split'){
+     let [a,b]=h.cards,aces=a.r==='A'&&b.r==='A';if(s.human)playerBalance-=h.wager;
+     s.hands=[hMake([a],h.wager,aces),hMake([b],h.wager,aces)];h=s.hands[0];s.wager=h.wager*2;currentHand=0;await addCard(h.cards);await addCard(s.hands[1].cards);
+     if(aces||total(h.cards)>=21){h.done=true;break}
+    }
+   }
+   h.done=true;s.status='Lista';render();
+  }
+ }
+ async function startRound(){
+  if(!atRest())return;if(cutReached()){reshuffle();turnMessage='Nuevo zapato. Conteo a cero; elige tu apuesta antes de repartir.';render();return;}if(!isObserver()&&(bet<=0||bet>playerBalance))return;
+  stopTimer();quizResult=null;e('advGuess').value='';e('advGuessTC').value='';assisted=liveCount();isPaused=false;
+  swept=false;currentSeat=-1;currentHand=-1;latest=null;roundCards=[];dealerCards=[];hidden=false;createSeats();phase='dealing';
+  try{
+   startRC=running;round++;coachReport=isObserver()?null:{round,tc:tc(),initial:bet,risked:0,returned:0,net:null};coachAmount=null;coachTC=null;e('advCoachTC').value='';table.forEach((s,i)=>{s.wager=s.human?bet:[10,25,50,25,10,50,25][(i+round)%7];s.hands=[hMake([],s.wager)];s.status='Apuesta colocada'});if(!isObserver())playerBalance-=bet;
+   turnMessage='El crupier reparte de izquierda a derecha.';render();await waitStep(.9);
+   for(let pass=0;pass<2;pass++){
+    for(let i=0;i<table.length;i++){currentSeat=i;turnMessage='Repartiendo a '+table[i].name;await addCard(table[i].hands[0].cards);}
+    currentSeat=-1;turnMessage='Carta del crupier';if(pass===1)hidden=true;await addCard(dealerCards,pass===0)
+   }
+   const dealerBJ=total(dealerCards)===21;
+   if(!dealerBJ){for(let i=0;i<table.length;i++)await playSeat(table[i],i)}
+   currentSeat=-1;currentHand=-1;phase='dealer';turnMessage='El crupier revela su carta.';render();await waitStep(.7);revealHole();await waitStep(1.2);
+   const live=table.some(s=>s.hands.some(h=>total(h.cards)<=21&&!(s.hands.length===1&&h.cards.length===2&&total(h.cards)===21)));
+   if(live&&!dealerBJ){while(total(dealerCards)<17){turnMessage='El crupier pide carta.';await addCard(dealerCards)}}
+   const d=total(dealerCards);let myNet=0;table.forEach(s=>{for(const h of s.hands){const natural=s.hands.length===1&&h.cards.length===2&&total(h.cards)===21;let [p,label]=outcome(h,d,dealerBJ,natural);h.payout=p;h.outcome=label;if(s.human){playerBalance+=p;myNet+=p-h.wager}}s.status='Resuelta'});
+   if(!isObserver()){if(coachReport){coachReport.risked=userSeat().hands.reduce((s,h)=>s+h.wager,0);coachReport.returned=userSeat().hands.reduce((s,h)=>s+h.payout,0);coachReport.net=myNet;}lastResult=myNet>0?'+'+number(myNet)+' fichas':myNet<0?number(myNet)+' fichas':'Empate · sin cambios';if(bet>playerBalance)bet=Math.min(25,playerBalance)}
+   else lastResult='Ronda '+round+' completada · '+roundCards.length+' cartas vistas';
+   phase='result';turnMessage='Ronda '+round+' terminada · banca '+d+'.';await waitFinalReview();
+   swept=e('advBlind').checked;latest=null;phase='quiz';turnMessage='¿Cuál es el conteo acumulado?';timerLimit=Number(e('advTimerSetting').value);timerRemaining=timerLimit*1000;render();updateTimer();startTimer();
+  }catch(err){
+   console.error(err);stopTimer();if(phase!=='ready'){if(!isObserver()){const s=userSeat();if(s)playerBalance+=s.hands.reduce((a,h)=>a+h.wager,0)}reshuffle();lastResult='Ronda anulada. Se ha preparado un nuevo zapato.';render()}
+  }
+ }
+ function updateTimer(){e('advTimer').textContent=timerLimit?Math.ceil(timerRemaining/1000)+' s':'Sin límite';e('advTimerFill').style.width=timerLimit?100*timerRemaining/(timerLimit*1000)+'%':'100%'}
+ function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
+ function startTimer(){stopTimer();if(timerLimit===0)return;let last=performance.now();timer=setInterval(()=>{let now=performance.now(),dt=now-last;last=now;if(mode!=='advanced'||document.hidden||e('help').open)return;timerRemaining=Math.max(0,timerRemaining-dt);updateTimer();if(timerRemaining<=0)grade('timeout')},100)}
+ function grade(reason='answer'){
+  if(phase!=='quiz')return;
+  const input=e('advGuess').value.trim(),tcText=e('advGuessTC').value.trim(),test=e('advTestTC').checked;
+  if(reason==='answer'&&(!input||(test&&!tcText))){e('advFeedback').textContent='Completa los campos del reto.';return}
+  stopTimer();const guess=Number(input),tcGuess=Number(tcText),rcOK=reason==='answer'&&Number.isInteger(guess)&&guess===running,tcOK=!test||(reason==='answer'&&Number.isFinite(tcGuess)&&Math.abs(tcGuess-tc())<=.26),ok=rcOK&&tcOK;
+  let label,summary,message;
+  if(reason==='skip'){label='Omitido';summary='RC '+showSign(running);message='Reto omitido. Revisa las cartas antes de continuar.';}
+  else if(assisted){label='Asistido';summary='RC '+showSign(running);message=reason==='timeout'?'Se agotó el tiempo. Ronda asistida, sin puntuación.':(ok?'Correcto con ayuda.':'Revisa el conteo.')+' Ronda asistida, sin puntuación.';}
+  else{attempt++;if(ok){correct++;streakCount++}else streakCount=0;label=ok?'Correcto':reason==='timeout'?'Tiempo agotado':'Incorrecto';summary=reason==='timeout'?'RC '+showSign(running):showSign(guess)+' / '+showSign(running);message=ok?'¡Correcto! Conteo acumulado exacto'+(test?' y TC dentro del margen de ±0,26.':'.'):reason==='timeout'?'Tiempo agotado. El conteo correcto era '+showSign(running)+'.':'RC correcto: '+showSign(running)+(test?' · TC correcto: '+decimal(tc()):'')+'. '+(rcOK&&!tcOK?'Has acertado el RC, revisa el TC.':'Revisa las cartas de la ronda.')}
+  quizResult={message};logs.unshift({round,label,summary,ok:reason==='skip'||assisted?null:ok});phase='review';turnMessage='Reto terminado. Mantén el conteo para la próxima ronda.';render()
+ }
+ function pause(){if(['dealing','bots','dealer','result'].includes(phase)){isPaused=!isPaused;render()}}
+ function setup(){
+   e('advDeal').onclick=startRound;e('advPause').onclick=pause;e('advProceed').onclick=()=>{if(phase==='result'){skipFinalReview=true;isPaused=false;}};
+   e('advCoachTC').oninput=()=>{coachAmount=null;coachTC=null;updateWagerCoach()};
+   e('advCoachForm').onsubmit=event=>{event.preventDefault();if(!atRest()||isObserver()||cutReached())return;const raw=e('advCoachTC').value.trim(),v=Number(raw);if(!raw||!Number.isFinite(v))return;coachTC=v;coachAmount=practiceWager(v);updateWagerCoach()};
+   e('advCoachApply').onclick=()=>{if(!e('advCoachApply').disabled&&coachAmount!==null){bet=coachAmount;render()}};
+   e('advCut').onchange=()=>render();
+   for(const action of ['Hit','Stand','Double','Split'])e('adv'+action).onclick=()=>sendAction(action.toLowerCase());
+   document.querySelectorAll('[data-adv-chip]').forEach(b=>b.onclick=()=>{if(atRest()&&!b.disabled){bet+=Number(b.dataset.advChip);render()}});
+   e('advClearBet').onclick=()=>{if(atRest()){bet=0;render()}};
+   e('advShuffle').onclick=()=>{if(atRest()){reshuffle();render()}};
+   e('advReset').onclick=()=>{if(atRest())init(true)};
+   e('advDecks').onchange=()=>{if(atRest()){reshuffle();render()}};
+   e('advSeatCount').onchange=e('advMode').onchange=()=>{if(atRest()){clearCards();phase='ready';turnMessage='Mesa lista. Se mantiene el conteo del zapato.';render()}};
+   e('advShowTotals').onchange=()=>render();
+   e('advTutor').onchange=()=>{if(liveCount()&&!atRest())assisted=true;render()};
+   e('advCountForm').onsubmit=event=>{event.preventDefault();grade()};
+   e('advSkip').onclick=()=>grade('skip');
+   document.addEventListener('keydown',event=>{if(mode!=='advanced'||event.repeat||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)||e('help').open)return;let k=event.key.toLowerCase();if(k===' '&&document.activeElement.tagName!=='BUTTON'){event.preventDefault();if(atRest())startRound();else pause()}else if(['h','s','d','p'].includes(k)){event.preventDefault();sendAction({h:'hit',s:'stand',d:'double',p:'split'}[k])}});
+   init(true)
+ }
+ setup();
+ return {render, startRound, grade, sendAction, pause, init, get state(){return {phase,running,shoe,table,dealerCards,roundCards,hidden,playerBalance,round,correct,attempt,assisted,streakCount,quizResult,bet,coachReport,coachAmount,finalReviewRemaining}}, setTestSpeed(ms){e('advSpeed').value=String(ms)}};
+})();
+changeMode("advanced");
+
+</script>
+</body></html>
